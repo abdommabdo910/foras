@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7c66'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%23f6f4ee' stroke-width='9'/%3E%3C/svg%3E">
+<title>فرص — مسابقات ومنح وفرص مفتوحة للمصريين</title>
+<meta name="description" content="فرص متاحة للمصريين في مكان واحد: مسابقات ومنح وتدريب وتطوع، مع تصفية حسب السن والمحافظة والمجال، ومواعيدها ورابط التقديم الرسمي.">
+<style>
+  :root{
+    --ink:#0d2a23; --ink-soft:#3f5a52; --brand:#0e7c66; --brand-dark:#0a5b4b;
+    --accent:#e8b23a; --bg:#f6f4ee; --card:#ffffff; --line:#e2ded2;
+    --open:#0e7c66; --soon:#c8781a; --closed:#8a8a86;
+    --shadow:0 10px 30px rgba(13,42,35,.08);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:16px;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--brand-dark); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+  /* header */
+  header{position:sticky; top:0; z-index:30; background:rgba(246,244,238,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .bar{display:flex; align-items:center; gap:14px; padding:12px 0}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.25rem; letter-spacing:-.2px}
+  .logo .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#12a389);display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:var(--shadow)}
+  .logo small{display:block; font-size:.68rem; font-weight:600; color:var(--ink-soft); letter-spacing:0}
+  nav{margin-inline-start:auto; display:flex; gap:6px; flex-wrap:wrap}
+  nav a{font-size:.9rem; font-weight:600; color:var(--ink-soft); padding:7px 11px; border-radius:999px}
+  nav a:hover{background:#fff; color:var(--brand-dark); text-decoration:none}
+  /* hero */
+  .hero{padding:38px 0 26px; background:
+     radial-gradient(900px 320px at 85% -10%, rgba(14,124,102,.14), transparent 70%),
+     radial-gradient(700px 260px at 10% 0%, rgba(232,178,58,.18), transparent 70%);
+  }
+  .kicker{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); color:var(--brand-dark); font-size:.8rem; font-weight:700; padding:6px 12px; border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brand); box-shadow:0 0 0 4px rgba(14,124,102,.15)}
+  h1{font-size:clamp(1.6rem,4.2vw,2.6rem); line-height:1.35; margin:14px 0 10px; letter-spacing:-.5px}
+  h1 span{color:var(--brand)}
+  .lead{font-size:1.02rem; color:var(--ink-soft); max-width:60ch; margin:0 0 18px}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:20px 0 6px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow)}
+  .stat b{display:block; font-size:1.7rem; line-height:1.2; color:var(--brand-dark)}
+  .stat span{font-size:.82rem; color:var(--ink-soft); font-weight:600}
+  /* quick chips */
+  .quick{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+  .chip{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:9px 14px; font-size:.88rem; font-weight:700; cursor:pointer; font-family:inherit; transition:.15s}
+  .chip:hover{border-color:var(--brand); color:var(--brand-dark)}
+  .chip[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+  /* filters */
+  .filters{position:sticky; top:62px; z-index:20; background:rgba(246,244,238,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 0}
+  .frow{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .field{display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:4px 10px}
+  .field label{font-size:.78rem; font-weight:700; color:var(--ink-soft)}
+  select, input[type="search"]{border:0; background:transparent; font-family:inherit; font-size:.9rem; color:var(--ink); padding:7px 2px; outline:none}
+  input[type="search"]{min-width:170px}
+  .count{margin-inline-start:auto; font-size:.85rem; font-weight:700; color:var(--ink-soft)}
+  /* cards */
+  main{padding:26px 0 10px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; position:relative; overflow:hidden}
+  .card::before{content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:4px; background:var(--brand); opacity:.85}
+  .card.closed::before{background:var(--closed)}
+  .card.soon::before{background:var(--soon)}
+  .tags{display:flex; gap:6px; flex-wrap:wrap}
+  .tag{font-size:.72rem; font-weight:800; padding:4px 9px; border-radius:999px; background:#eef6f3; color:var(--brand-dark); border:1px solid #d7e9e2}
+  .tag.age{background:#fdf5e4; color:#8a5a10; border-color:#f0e0bd}
+  .tag.cat{background:#eef1fb; color:#33478f; border-color:#dbe1f5}
+  .tag.state{background:#eaf6ef; color:#1d6b3f; border-color:#cfe8da}
+  .tag.state.closed{background:#f2f2f0; color:#666; border-color:#e2e2de}
+  .tag.state.soon{background:#fdf1e4; color:#8a4a12; border-color:#f0dcc2}
+  .tag.state.ongoing{background:#eaf0fb; color:#2f4a8f; border-color:#d8e1f5}
+  .card.ongoing::before{background:#4a6bb5}
+  .card h3{margin:2px 0 0; font-size:1.06rem; line-height:1.5}
+  .card .org{font-size:.82rem; color:var(--ink-soft); font-weight:600}
+  .card p{margin:0; font-size:.9rem; color:var(--ink-soft)}
+  .meta{display:flex; flex-wrap:wrap; gap:10px; font-size:.8rem; font-weight:700; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:10px; margin-top:auto}
+  .meta .deadline{color:#8a4a12}
+  .meta .deadline.urgent{color:#b3261e}
+  .actions{display:flex; gap:8px; align-items:center; margin-top:2px}
+  .btn{display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; font-weight:800; font-size:.86rem; padding:9px 14px; border-radius:11px; border:0; cursor:pointer; font-family:inherit}
+  .btn:hover{background:var(--brand-dark); text-decoration:none; color:#fff}
+  .btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--line); font-weight:700}
+  .btn.ghost:hover{background:#f4f1e8; color:var(--ink)}
+  .btn[disabled]{opacity:.5; cursor:not-allowed}
+  .saved{background:#fdf5e4; border-color:#f0e0bd; color:#8a5a10}
+  .src-line{font-size:.74rem; color:var(--ink-soft); overflow-wrap:anywhere; margin-top:-2px}
+  /* sections */
+  section.block{padding:34px 0; border-top:1px solid var(--line)}
+  h2{font-size:1.35rem; margin:0 0 6px; letter-spacing:-.3px}
+  .sub{color:var(--ink-soft); font-size:.95rem; margin:0 0 18px}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; counter-reset:s}
+  .step{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px}
+  .step b{display:block; margin-bottom:4px}
+  .step p{margin:0; font-size:.88rem; color:var(--ink-soft)}
+  .num{width:30px;height:30px;border-radius:9px;background:#eef6f3;color:var(--brand-dark);display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+  .sources{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
+  .src{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:.88rem}
+  .src b{display:block; font-size:.92rem}
+  .src span{color:var(--ink-soft); font-size:.8rem}
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--ink-soft); font-size:.85rem}
+  .foot{display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start}
+  .note{background:#fff; border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.82rem; color:var(--ink-soft); margin-top:18px}
+  .empty{background:#fff; border:1px dashed var(--line); border-radius:14px; padding:26px; text-align:center; color:var(--ink-soft)}
+  @media (max-width:640px){
+    .filters{position:static}
+    header{position:static}
+    nav{display:none}
+    .count{width:100%; margin:0}
+    .frow{gap:8px}
+    .field{flex:1 1 calc(50% - 8px); min-width:0}
+    .field:first-child{flex:1 1 100%}
+    input[type="search"]{min-width:0; width:100%}
+    select{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="mark" aria-hidden="true">◎</span>
+      <span>فرص<small>فرص مفتوحة للمصريين</small></span>
+    </div>
+    <nav>
+      <a href="#list">الفرص</a>
+      <a href="#how">كيف تتقدم</a>
+      <a href="#sources">المصادر</a>
+      <a href="#about">عن الموقع</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span> محدّث ٢٦ ديسمبر ٢٠٢٦</span>
+    <h1>كل الفرص التي تناسبك، <span>في مكان واحد</span>.</h1>
+    <p class="lead">مسابقات ومنح وتدريب وتطوع متاحة للمصريين. رشّح النتائج حسب سنّك ومحافظتك ومجال اهتمامك، واطّلع على آخر موعد ورابط التقديم الرسمي مباشرة، دون تسجيل أو حساب.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="cOpen">—</b><span>فرصة متاحة الآن</span></div>
+      <div class="stat"><b id="cSoon">—</b><span>تُغلق خلال ٣٠ يومًا</span></div>
+      <div class="stat"><b id="cAll">—</b><span>فرصة في الدليل</span></div>
+      <div class="stat"><b id="cSrc">—</b><span>جهة رسمية نتابعها</span></div>
+    </div>
+
+    <div class="quick" role="group" aria-label="تصفية سريعة">
+      <button class="chip" data-quick="teen" aria-pressed="false">عمري من ١٢ إلى ١٨ سنة</button>
+      <button class="chip" data-quick="dakahlia" aria-pressed="false">أنا من الدقهلية</button>
+      <button class="chip" data-quick="tech" aria-pressed="false">تكنولوجيا وذكاء اصطناعي</button>
+      <button class="chip" data-quick="soon" aria-pressed="false">تُغلق قريبًا</button>
+      <button class="chip" data-quick="reset">إلغاء التصفية</button>
+    </div>
+  </div>
+</div>
+
+<div class="filters" id="list">
+  <div class="wrap frow">
+    <div class="field">
+      <label for="q">ابحث</label>
+      <input id="q" type="search" placeholder="اسم الفرصة أو الجهة" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fAge">السن</label>
+      <select id="fAge">
+        <option value="all">الكل</option>
+        <option value="teen">١٢ إلى ١٨ سنة</option>
+        <option value="adult">١٨ سنة وأكبر</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fGov">المحافظة</label>
+      <select id="fGov">
+        <option value="all">كل المحافظات</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fType">النوع</label>
+      <select id="fType">
+        <option value="all">الكل</option>
+        <option value="مسابقة">مسابقة</option>
+        <option value="منحة">منحة</option>
+        <option value="تدريب">تدريب</option>
+        <option value="تطوع">تطوع</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fState">الحالة</label>
+      <select id="fState">
+        <option value="all">الكل</option>
+        <option value="open">مفتوح</option>
+        <option value="closed">مُغلق</option>
+      </select>
+    </div>
+    <div class="count" id="count">—</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>لا توجد فرصة مطابقة لعوامل التصفية هذه. حاول إلغاء التصفية أو تغيير المجال.</div>
+
+  <section class="block" id="how">
+    <h2>كيف تتقدم بشكل صحيح في ٥ خطوات</h2>
+    <p class="sub">أكثر ما يُضيّع الفرص ليس المؤهل، بل المواعيد والأوراق.</p>
+    <div class="steps">
+      <div class="step"><div class="num">١</div><b>اقرأ الشروط الرسمية</b><p>افتح رابط الجهة واقرأ الشروط والسن والمواعيد من المصدر نفسه، لا من منشور على فيسبوك.</p></div>
+      <div class="step"><div class="num">٢</div><b>جهّز أوراقك مبكرًا</b><p>شهادة الميلاد بصيغة JPG، وصورة شخصية، وشهادة الدرجات. معظم المتقدمين يتأخرون في هذه الخطوة.</p></div>
+      <div class="step"><div class="num">٣</div><b>سجّل قبل آخر موعد بأسبوع</b><p>تزدحم المواقع في اليوم الأخير، وأحيانًا تُغلق قبل الموعد. لا تؤجّلها إلى الساعة الأخيرة.</p></div>
+      <div class="step"><div class="num">٤</div><b>احتفظ بإيصال التقديم</b><p>احتفظ بصورة لشاشة التأكيد أو لبريد التأكيد. إذا حدثت مشكلة، فهذه هي حجّتك.</p></div>
+      <div class="step"><div class="num">٥</div><b>تابع بريدك الإلكتروني وهاتفك</b><p>تتواصل الجهات مع المتأهلين. أبقِ رقمك يعمل، وتابع البريد الذي تفتحه يوميًا.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2>المصادر الرسمية التي نتابعها</h2>
+    <p class="sub">لكل فرصة في الموقع رابط إلى الجهة صاحبة الإعلان. وهذه هي المصادر نفسها إن أردت متابعتها بنفسك.</p>
+    <div class="sources" id="srcList"></div>
+  </section>
+
+  <section class="block" id="about">
+    <h2>عن الموقع</h2>
+    <p class="sub">«فرص» موقع عربي يجمع الفرص المتاحة للمصريين في مكان واحد، مع تصفية حسب السن والمحافظة والمجال، ورابط مباشر للتقديم الرسمي.</p>
+    <p class="sub">لماذا؟ لأن الفرص موجودة، لكنها متفرقة على مواقع الوزارات والجمعيات والجامعات وصفحات فيسبوك، وتضيع لأن الباحث لا يجدها في وقتها. الموقع يصفّي النتائج ويوضّح آخر موعد والحالة (متاح / مُغلق) بدلًا من البحث بنفسك في عشرة مواقع.</p>
+    <div class="note">
+      الموقع لا يأخذ بياناتك ولا يطلب تسجيلًا. تعمل عوامل التصفية داخل متصفحك، وزر «ذكّرني» يحفظ الفرصة في المتصفح على جهازك.
+      المعلومات مجمّعة من صفحات الجهات الرسمية، ولكل فرصة مصدرها وتاريخ آخر مراجعة. الشروط النهائية المعتمدة دائمًا هي المذكورة على صفحة الجهة.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>فرص</b> — فرص مفتوحة للمصريين<br>
+      إعداد: عبدالرحمن محب — شربين، الدقهلية<br>
+      آخر تحديث للبيانات: ٢٦ ديسمبر ٢٠٢٦
+    </div>
+    <div>
+      تم تطوير الموقع بمساعدة أدوات ذكاء اصطناعي، والمحتوى مُراجع يدويًا من المصادر الرسمية.<br>
+      © ٢٠٢٦
+    </div>
+  </div>
+</footer>
+
+<script>
+const TODAY = new Date();
+TODAY.setHours(0,0,0,0);
+
+const DATA = [
+  {
+    id:"mostabdel",
+    title:"جائزة الدولة للمبدع الصغير — الدورة السابعة ٢٠٢٧",
+    org:"المجلس الأعلى للثقافة",
+    type:"مسابقة",
+    age:"teen",
+    ageLabel:"٥ إلى ١٨ سنة",
+    gov:"كل المحافظات",
+    cat:"فنون وآداب وتطبيقات",
+    deadline:"2026-12-31",
+    desc:"جائزة سنوية في فروع الأدب والفنون والابتكار والتطبيقات والمواقع الإلكترونية. التقديم إلكتروني، ويتم التسجيل ورفع العمل في الوقت نفسه.",
+    extra:"شهادة الميلاد JPG · بالعربية فقط · فرع واحد فقط",
+    url:"https://www.ckp.eg/",
+    src:"ckp.eg"
+  },
+  {
+    id:"imo",
+    title:"ماراثون الرياضيات للتأهل لأولمبياد الرياضيات الدولي ٢٠٢٧",
+    org:"الجامعة المصرية اليابانية E-JUST + وزارة التربية والتعليم",
+    type:"مسابقة",
+    age:"teen",
+    ageLabel:"طلاب المرحلة الثانوية",
+    gov:"كل المحافظات",
+    cat:"رياضيات وعلوم",
+    deadline:null,
+    deadlineText:"التسجيل مفتوح من ١ ديسمبر ٢٠٢٦ — المواعيد التفصيلية تُعلن على صفحة الجامعة",
+    desc:"مسار وطني لاختيار ٦ طلاب يمثلون مصر في الأولمبياد الدولي للرياضيات في بودابست يوليو ٢٠٢٧. فُتح التسجيل في ١ ديسمبر ٢٠٢٦ برسوم ٥٠٠ جنيه.",
+    extra:"الاختبارات التأهيلية على مراحل خلال ٢٠٢٧",
+    url:"https://imo.ejust.edu.eg/imo-website-ar.html",
+    src:"imo.ejust.edu.eg"
+  },
+  {
+    id:"aiot",
+    title:"تحدي مصر للذكاء الاصطناعي وإنترنت الأشياء — النسخة ١١ (٢٠٢٧)",
+    org:"Egypt AI & IoT Challenge",
+    type:"مسابقة",
+    age:"teen",
+    ageLabel:"طلاب STEM بالثانوي + جامعات + شركات ناشئة",
+    gov:"كل المحافظات",
+    cat:"تكنولوجيا وذكاء اصطناعي",
+    deadline:"2027-02-28",
+    desc:"حوّل فكرة في الذكاء الاصطناعي أو إنترنت الأشياء إلى مشروع قائم، واعرضه في المعرض الختامي. فُتح التسجيل في ٢٥ نوفمبر ٢٠٢٦.",
+    extra:"المعرض والختام ١٢ سبتمبر ٢٠٢٧",
+    url:"https://egypt.arabiotai.org/",
+    src:"egypt.arabiotai.org"
+  },
+  {
+    id:"hungary",
+    title:"منحة المجر للدراسة الجامعية ٢٠٢٧/٢٠٢٨",
+    org:"حكومة المجر — Tempus Public Foundation",
+    type:"منحة",
+    age:"adult",
+    ageLabel:"١٨ سنة وأكبر",
+    gov:"كل المحافظات",
+    cat:"منح دراسية",
+    deadline:"2027-02-01",
+    desc:"منحة كاملة للبكالوريوس والماجستير والدكتوراه في الجامعات المجرية، والدراسة تبدأ سبتمبر ٢٠٢٧. التقديم على المنصة الرسمية.",
+    extra:"مُدّد الموعد من ١٥ يناير إلى ١ فبراير ٢٠٢٧ · موقع المنحة متوقف مؤقتًا من ٢٣ ديسمبر إلى ٤ يناير",
+    url:"https://apply.stipendiumhungaricum.hu/",
+    src:"apply.stipendiumhungaricum.hu"
+  },
+  {
+    id:"arch",
+    title:"جائزة العمارة — جوائز الفنون ٢٠٢٧ (الدورة الثامنة)",
+    org:"مؤسسة فاروق حسني للثقافة والفنون",
+    type:"مسابقة",
+    age:"adult",
+    ageLabel:"مفتوح للمعماريين والطلاب",
+    gov:"كل المحافظات",
+    cat:"فنون وعمارة",
+    deadline:"2027-01-01",
+    desc:"جائزة في العمارة ضمن جوائز الفنون السنوية للمؤسسة. باقي فروع الدورة (الرسم، النحت، التصوير الفوتوغرافي، النقد الفني) أُغلق التقديم فيها بالفعل.",
+    extra:"كراسة الشروط (TOR) متاحة على صفحة الجائزة",
+    url:"https://faroukhosnyfoundation.org/ar/",
+    src:"faroukhosnyfoundation.org"
+  },
+  {
+    id:"unv",
+    title:"التطوع عن بُعد أو في الميدان مع متطوعي الأمم المتحدة",
+    org:"برنامج متطوعي الأمم المتحدة (UNV)",
+    type:"تطوع",
+    age:"adult",
+    ageLabel:"١٨ سنة وأكبر",
+    gov:"كل المحافظات",
+    cat:"تطوع ودعم مجتمعي",
+    deadline:null,
+    desc:"فرص تطوع إلكترونية وميدانية مع منظمات أممية في مجالات التعليم والصحة والبيئة والتواصل. التقديم مستمر على الفرص المعروضة.",
+    extra:"فرص إلكترونية كثيرة لا تحتاج سفرًا",
+    url:"https://www.unv.org/",
+    src:"unv.org"
+  },
+  {
+    id:"deci",
+    title:"أشبال مصر الرقمية — منحة تدريب مجانية",
+    org:"وزارة الاتصالات وتكنولوجيا المعلومات",
+    type:"تدريب",
+    age:"teen",
+    ageLabel:"من الصف الأول الإعدادي إلى الثاني الثانوي",
+    gov:"كل المحافظات",
+    cat:"تكنولوجيا وذكاء اصطناعي",
+    deadline:null,
+    closed:true,
+    deadlineText:"التسجيل مُغلق حاليًا — يُفتح بإعلان من الوزارة",
+    desc:"منحة مجانية لصقل مهارات تكنولوجيا المعلومات لطلاب المدارس المتفوقين، بشرط الحصول على ٩٠٪ أو أكثر في الرياضيات والعلوم واللغة الإنجليزية، وتوافر حاسوب وإنترنت.",
+    extra:"التسجيل مُغلق حاليًا — يُفتح بإعلان من الوزارة",
+    url:"https://deci.gov.eg/",
+    src:"deci.gov.eg"
+  },
+  {
+    id:"resala",
+    title:"التطوع في جمعية رسالة للأعمال الخيرية",
+    org:"جمعية رسالة",
+    type:"تطوع",
+    age:"teen",
+    ageLabel:"طلاب وطالبات + كل الأعمار",
+    gov:"كل المحافظات",
+    cat:"تطوع ودعم مجتمعي",
+    deadline:null,
+    ongoing:true,
+    deadlineText:"تطوع مستمر — التفاصيل على صفحة الجمعية",
+    desc:"فرق تطوع في المساعدات والتعليم والرعاية الصحية وأنشطة الأطفال. مناسبة كأول تجربة تطوع، وفيها لجان كثيرة يمكنك الاختيار منها.",
+    extra:"لجان في محافظات كثيرة — اسأل عن لجنة محافظتك",
+    url:"https://resala.org/",
+    src:"resala.org"
+  },
+  {
+    id:"erc",
+    title:"التطوع مع الهلال الأحمر المصري",
+    org:"الهلال الأحمر المصري",
+    type:"تطوع",
+    age:"teen",
+    ageLabel:"طلاب + كل الأعمار",
+    gov:"كل المحافظات",
+    cat:"صحة وإغاثة",
+    deadline:null,
+    ongoing:true,
+    deadlineText:"تطوع مستمر — التقديم حسب إعلان الفرع",
+    desc:"تدريب على الإسعافات الأولية وإدارة الكوارث والمشاركة في القوافل الإغاثية. يمنحك مهارات حقيقية تفيدك في حياتك.",
+    extra:"فروع في محافظات كثيرة — راجع أقرب فرع",
+    url:"https://www.egyptianrc.org/",
+    src:"egyptianrc.org"
+  }
+];
+
+const SOURCES = [
+  {n:"المجلس الأعلى للثقافة — جائزة المبدع الصغير", u:"https://www.ckp.eg/", d:"مسابقات الدولة للأطفال والنشء"},
+  {n:"أشبال مصر الرقمية — وزارة الاتصالات", u:"https://deci.gov.eg/", d:"منح تدريب لطلاب المدارس"},
+  {n:"معهد تكنولوجيا المعلومات NTI", u:"https://www.nti.sci.eg/", d:"تدريب ومنح تكنولوجيا"},
+  {n:"الأولمبياد الدولي للرياضيات — مصر", u:"https://imo.ejust.edu.eg/imo-website-ar.html", d:"اختيار فريق مصر للرياضيات"},
+  {n:"تحدي مصر للذكاء الاصطناعي وإنترنت الأشياء", u:"https://egypt.arabiotai.org/", d:"مسابقة مشاريع تقنية"},
+  {n:"مؤسسة فاروق حسني للثقافة والفنون", u:"https://faroukhosnyfoundation.org/ar/", d:"جوائز الفنون السنوية"},
+  {n:"منحة المجر — Stipendium Hungaricum", u:"https://apply.stipendiumhungaricum.hu/", d:"منح بكالوريوس وماجستير ودكتوراه"},
+  {n:"متطوعو الأمم المتحدة UNV", u:"https://www.unv.org/", d:"تطوع أونلاين وميداني"},
+  {n:"وزارة الاتصالات وتكنولوجيا المعلومات", u:"https://mcit.gov.eg/", d:"مبادرات ومنح رقمية"}
+];
+
+const GOVS = ["كل المحافظات","القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","الغربية","المنوفية","القليوبية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
+
+const $ = s => document.querySelector(s);
+const AR = n => Number(n).toLocaleString("ar-EG");
+const grid = $("#grid"), empty = $("#empty"), countEl = $("#count");
+
+function dayWord(n){ if(n === 1) return "يوم"; if(n === 2) return "يومان"; if(n >= 3 && n <= 10) return "أيام"; return "يومًا"; }
+function daysLeft(d){
+  if(!d) return null;
+  const t = new Date(d + "T23:59:59");
+  return Math.ceil((t - TODAY) / 86400000);
+}
+function stateOf(it){
+  if(it.closed) return "closed";
+  if(it.ongoing) return "ongoing";
+  const d = daysLeft(it.deadline);
+  if(d !== null && d < 0) return "closed";
+  if(d !== null && d <= 30) return "soon";
+  return "open";
+}
+function fmtDate(d){
+  if(!d) return "تقديم مستمر";
+  const dt = new Date(d + "T12:00:00");
+  return dt.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
+}
+function savedSet(){
+  try{ return new Set(JSON.parse(localStorage.getItem("foras_saved")||"[]")); }catch(e){ return new Set(); }
+}
+function toggleSave(id, btn){
+  const s = savedSet();
+  if(s.has(id)) s.delete(id); else s.add(id);
+  localStorage.setItem("foras_saved", JSON.stringify([...s]));
+  paintSave(btn, s.has(id));
+}
+function paintSave(btn, on){
+  btn.classList.toggle("saved", on);
+  btn.textContent = on ? "★ متابَع" : "☆ ذكّرني";
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+}
+
+function card(it){
+  const st = stateOf(it);
+  const d = daysLeft(it.deadline);
+  const el = document.createElement("article");
+  el.className = "card" + (st === "closed" ? " closed" : st === "soon" ? " soon" : st === "ongoing" ? " ongoing" : "");
+  let dl = it.deadlineText || "تقديم مستمر";
+  if(it.deadline){
+    dl = fmtDate(it.deadline);
+    if(d !== null && d >= 0) dl += " · يتبقى " + AR(d) + " " + dayWord(d);
+    else if(d !== null && d < 0) dl = "يُغلق في " + fmtDate(it.deadline);
+  }
+  const stateLabel = st === "closed" ? "مُغلق" : st === "soon" ? "يُغلق قريبًا" : st === "ongoing" ? "مستمر" : "مفتوح";
+  const stateCls = st === "closed" ? "closed" : st === "soon" ? "soon" : st === "ongoing" ? "ongoing" : "";
+  el.innerHTML = `
+    <div class="tags">
+      <span class="tag state ${stateCls}">${stateLabel}</span>
+      <span class="tag age">${it.ageLabel}</span>
+      <span class="tag cat">${it.cat}</span>
+    </div>
+    <h3>${it.title}</h3>
+    <div class="org">${it.org}</div>
+    <p>${it.desc}</p>
+    <div class="meta">
+      <span class="deadline ${d !== null && d >= 0 && d <= 14 ? "urgent" : ""}">آخر ميعاد: ${dl}</span>
+      <span>المحافظات: ${it.gov}</span>
+      <span>النوع: ${it.type}</span>
+    </div>
+    ${it.extra ? `<div class="org" style="font-weight:500">${it.extra}</div>` : ""}
+    <div class="actions">
+      <a class="btn" href="${it.url}" target="_blank" rel="noopener">التقديم الرسمي ↗</a>
+      <button class="btn ghost saveBtn" data-id="${it.id}">☆ ذكّرني</button>
+    </div>
+    <div class="src-line">المصدر: <span dir="ltr">${it.src}</span></div>`;
+  const btn = el.querySelector(".saveBtn");
+  paintSave(btn, savedSet().has(it.id));
+  btn.addEventListener("click", () => toggleSave(it.id, btn));
+  return el;
+}
+
+let state = {q:"", age:"all", gov:"all", type:"all", st:"all", quick:null};
+
+function render(){
+  const items = DATA.filter(it => {
+    const st = stateOf(it);
+    if(state.q){
+      const q = state.q.trim();
+      const hay = (it.title + " " + it.org + " " + it.cat + " " + it.type).toLowerCase();
+      if(!hay.includes(q.toLowerCase())) return false;
+    }
+    if(state.age !== "all" && it.age !== state.age) return false;
+    if(state.gov !== "all" && it.gov !== "كل المحافظات" && it.gov !== state.gov) return false;
+    if(state.type !== "all" && it.type !== state.type) return false;
+    if(state.st === "open" && st === "closed") return false;
+    if(state.st === "closed" && st !== "closed") return false;
+    if(state.quick === "teen" && it.age !== "teen") return false;
+    if(state.quick === "tech" && !it.cat.includes("تكنولوجيا")) return false;
+    if(state.quick === "soon"){ const d = daysLeft(it.deadline); if(!(d !== null && d >= 0 && d <= 30)) return false; }
+    if(state.quick === "dakahlia" && it.gov !== "كل المحافظات" && it.gov !== "الدقهلية") return false;
+    return true;
+  }).sort((a,b) => {
+    const da = daysLeft(a.deadline), db = daysLeft(b.deadline);
+    const rank = x => stateOf(x) === "closed" ? 2 : stateOf(x) === "ongoing" ? 1 : 0;
+    const ka = rank(a), kb = rank(b);
+    if(ka !== kb) return ka - kb;
+    if(da === null) return 1;
+    if(db === null) return -1;
+    return da - db;
+  });
+
+  grid.innerHTML = "";
+  items.forEach(it => grid.appendChild(card(it)));
+  empty.hidden = items.length > 0;
+  countEl.textContent = AR(items.length) + " فرصة معروضة";
+}
+
+function init(){
+  const openCount = DATA.filter(it => stateOf(it) !== "closed").length;
+  const soonCount = DATA.filter(it => { const d = daysLeft(it.deadline); return d !== null && d >= 0 && d <= 30; }).length;
+  $("#cOpen").textContent = AR(openCount);
+  $("#cSoon").textContent = AR(soonCount);
+  $("#cAll").textContent = AR(DATA.length);
+  $("#cSrc").textContent = AR(SOURCES.length);
+
+  const gsel = $("#fGov");
+  GOVS.forEach(g => { if(g !== "كل المحافظات"){ const o = document.createElement("option"); o.value = g; o.textContent = g; gsel.appendChild(o); } });
+
+  const sl = $("#srcList");
+  SOURCES.forEach(s => {
+    const d = document.createElement("div");
+    d.className = "src";
+    d.innerHTML = `<b><a href="${s.u}" target="_blank" rel="noopener">${s.n} ↗</a></b><span>${s.d}</span>`;
+    sl.appendChild(d);
+  });
+
+  $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("#fAge").addEventListener("change", e => { state.age = e.target.value; state.quick = null; syncChips(); render(); });
+  $("#fGov").addEventListener("change", e => { state.gov = e.target.value; render(); });
+  $("#fType").addEventListener("change", e => { state.type = e.target.value; render(); });
+  $("#fState").addEventListener("change", e => { state.st = e.target.value; render(); });
+
+  document.querySelectorAll("[data-quick]").forEach(b => {
+    b.addEventListener("click", () => {
+      const k = b.dataset.quick;
+      if(k === "reset"){
+        state = {q:"", age:"all", gov:"all", type:"all", st:"all", quick:null};
+        $("#q").value = ""; $("#fAge").value = "all"; $("#fGov").value = "all"; $("#fType").value = "all"; $("#fState").value = "all";
+        syncChips(); render(); return;
+      }
+      state.quick = (state.quick === k) ? null : k;
+      state.age = "all"; $("#fAge").value = "all";
+      syncChips(); render();
+    });
+  });
+
+  render();
+}
+function syncChips(){
+  document.querySelectorAll("[data-quick]").forEach(b => {
+    if(b.dataset.quick === "reset") return;
+    b.setAttribute("aria-pressed", b.dataset.quick === state.quick ? "true" : "false");
+  });
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
